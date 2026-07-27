@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — Vaultify</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+<div class="auth-wrap">
+
+  <aside class="auth-side">
+    <div class="orb orb1"></div><div class="orb orb2"></div>
+    <a href="index.html" class="brand"><span class="brand-mark"></span>Vaultify</a>
+
+    <div class="auth-side-copy">
+      <h2>Welcome back to your vault.</h2>
+      <p>Everything you've saved — files, notes, links, snippets — is exactly where you left it, organized and searchable.</p>
+
+      <div class="auth-illustration">
+        <div class="mock-topbar"><span></span><span></span><span></span></div>
+        <div class="il-row">
+          <div class="il-card"></div><div class="il-card"></div><div class="il-card"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-side-foot">Trusted with your documents since day one — no sample clutter, ever.</div>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-box">
+      <h1>Log in</h1>
+      <p>Enter your credentials to access your vault.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="field" id="fEmail">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="username" required>
+          <span class="error-text">Enter a valid email address.</span>
+        </div>
+
+        <div class="field" id="fPassword">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+            <button type="button" class="pw-toggle" id="pwToggle">Show</button>
+          </div>
+          <span class="error-text">Password is required.</span>
+        </div>
+
+        <div class="remember-row">
+          <label class="checkbox-row"><input type="checkbox" id="remember" checked> Remember me</label>
+          <a href="#" id="forgotLink">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Log in</button>
+      </form>
+
+      <div class="divider">or</div>
+      <p class="auth-foot-link">Don't have an account? <a href="signup.html">Create one</a></p>
+    </div>
+  </main>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<script src="js/ui.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

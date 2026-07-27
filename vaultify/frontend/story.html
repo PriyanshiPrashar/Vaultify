@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Story Behind Vaultify</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/landing.css">
+<link rel="stylesheet" href="css/story.css">
+</head>
+<body>
+
+<nav class="story-nav">
+  <div class="container story-nav-inner">
+    <a href="index.html" class="brand"><span class="brand-mark"></span>Vaultify</a>
+    <a href="index.html" class="btn btn-ghost btn-sm">← Back home</a>
+  </div>
+</nav>
+
+<header class="story-hero container">
+  <span class="eyebrow"><span class="pulse"></span>Case study</span>
+  <h1>The Story Behind Vaultify</h1>
+  <p class="story-sub">From a daily problem to a real-world software solution.</p>
+
+  <div class="flow-illustration">
+    <span class="fi-chip dim">Scattered chat files</span>
+    <span class="fi-arrow">→</span>
+    <span class="fi-chip dim">Big Data concepts</span>
+    <span class="fi-arrow">→</span>
+    <span class="fi-chip strong">Vaultify</span>
+  </div>
+</header>
+
+<section class="section">
+  <div class="timeline" id="timeline">
+
+    <article class="tl-item">
+      <span class="tl-dot"></span>
+      <div class="card tl-card">
+        <div class="tl-num">The Problem</div>
+        <h3>WhatsApp Self Chat became a junk drawer</h3>
+        <p>Notes, PDFs, screenshots and links all piled into one long thread with no structure.</p>
+        <ul>
+          <li>Important documents mixed in with casual messages</li>
+          <li>Files took minutes to find, if I found them at all</li>
+          <li>No categories, no real search, easy to delete by mistake</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="tl-item">
+      <span class="tl-dot"></span>
+      <div class="card tl-card">
+        <div class="tl-num">The Inspiration</div>
+        <h3>A Big Data lecture on Apache Hadoop</h3>
+        <p>Sixth semester, studying how Hadoop organizes structured, semi-structured and unstructured data at scale.</p>
+        <ul>
+          <li>Structured data → predictable, schema-driven records</li>
+          <li>Semi-structured data → flexible but still organized</li>
+          <li>Unstructured data → raw files, images, text</li>
+        </ul>
+        <p style="margin-top:10px;">One question followed me out of that lecture: if Hadoop can organize data at that scale, why couldn't I organize my own files the same way?</p>
+      </div>
+    </article>
+
+    <article class="tl-item">
+      <span class="tl-dot"></span>
+      <div class="card tl-card">
+        <div class="tl-num">The Solution</div>
+        <h3>Vaultify: a vault, not a chat thread</h3>
+        <p>A secure personal document platform with the structure my chat history never had.</p>
+        <ul>
+          <li>Secure JWT authentication with per-user isolation</li>
+          <li>Color-coded, icon-tagged document categories</li>
+          <li>Instant search across files, categories and chat</li>
+          <li>A self-chat that keeps the habit, loses the chaos</li>
+          <li>Activity logs so nothing disappears silently</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="tl-item">
+      <span class="tl-dot"></span>
+      <div class="card tl-card">
+        <div class="tl-num">The Impact</div>
+        <h3>Faster retrieval, less friction</h3>
+        <p>What used to be a scroll-and-hope search became a category click or a one-line query.</p>
+        <ul>
+          <li>Faster access to the files that matter</li>
+          <li>Better organization by default, not by discipline</li>
+          <li>Reduced risk of losing something important</li>
+        </ul>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="quote-section container">
+  <div class="quote-card" id="quoteCard">
+    <div class="quote-mark">"</div>
+    <p>Great projects are born when real-life problems meet technical knowledge.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">Technical inspiration</span>
+      <h2>How academic learning became a real application</h2>
+    </div>
+    <div class="inspire-grid" id="inspireGrid">
+      <div class="card inspire-card"><span class="ic-tag">Coursework</span><h4>Big Data</h4><p>Introduced the idea that different data types need different handling — the seed for category-based organization.</p></div>
+      <div class="card inspire-card"><span class="ic-tag">Coursework</span><h4>Apache Hadoop</h4><p>Showed that even massive, messy data can be made retrievable with the right structure.</p></div>
+      <div class="card inspire-card"><span class="ic-tag">Engineering</span><h4>Software Engineering</h4><p>Turned a personal frustration into a scoped, layered application instead of a one-off script.</p></div>
+      <div class="card inspire-card"><span class="ic-tag">Backend</span><h4>Spring Boot</h4><p>Gave the project a real service layer, security model and testable architecture.</p></div>
+      <div class="card inspire-card"><span class="ic-tag">Data</span><h4>Database Design</h4><p>Separating file metadata from file storage kept the system honest about what belongs where.</p></div>
+      <div class="card inspire-card"><span class="ic-tag">Mindset</span><h4>Problem Solving</h4><p>The starting point was never "build an app" — it was "stop losing my own files."</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--surface-2);">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">From idea to system</span>
+      <h2>Architecture inspiration</h2>
+    </div>
+    <div class="arch-diagram" id="archDiagram">
+      <div class="arch-node">Real-life problem</div>
+      <div class="arch-connector"></div>
+      <div class="arch-node">Big Data concepts</div>
+      <div class="arch-connector"></div>
+      <div class="arch-node">Software design</div>
+      <div class="arch-connector"></div>
+      <div class="arch-node">Vaultify</div>
+      <div class="arch-connector"></div>
+      <div class="arch-node final">Secure document management</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">Project highlights</span>
+      <h2>What's actually under the hood</h2>
+    </div>
+    <div class="highlight-grid">
+      <div class="hl-chip">JWT Authentication</div>
+      <div class="hl-chip">Dual Database Architecture</div>
+      <div class="hl-chip">Spring Boot</div>
+      <div class="hl-chip">MySQL</div>
+      <div class="hl-chip">PostgreSQL</div>
+      <div class="hl-chip">Secure File Storage</div>
+      <div class="hl-chip">Self Chat</div>
+      <div class="hl-chip">Admin Dashboard</div>
+      <div class="hl-chip">Activity Logs</div>
+      <div class="hl-chip">Responsive UI</div>
+      <div class="hl-chip">Role-Based Security</div>
+      <div class="hl-chip">Ownership Validation</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--surface-2);">
+  <div class="container" style="max-width:700px;">
+    <div class="section-head reveal">
+      <span class="section-tag">Reflection</span>
+      <h2>What this project says about me</h2>
+    </div>
+    <div class="mindset-list" id="mindsetList">
+      <div class="mindset-item card"><span class="m-mark">01</span><p>I enjoy solving practical problems, not just theoretical ones.</p></div>
+      <div class="mindset-item card"><span class="m-mark">02</span><p>I apply academic concepts to real software instead of leaving them in a notebook.</p></div>
+      <div class="mindset-item card"><span class="m-mark">03</span><p>I care about user experience as much as backend engineering.</p></div>
+      <div class="mindset-item card"><span class="m-mark">04</span><p>I design with security and scalability in mind from the start.</p></div>
+      <div class="mindset-item card"><span class="m-mark">05</span><p>I build with production-quality architecture, even for personal projects.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="final-section container">
+  <h2>Every great piece of software starts with one simple problem.</h2>
+  <p>Vaultify began as frustration with a cluttered chat thread and grew into a complete document management platform — shaped by a university lecture on Big Data and built with the same engineering discipline that lecture inspired.</p>
+  <div style="margin-top:26px;"><a href="signup.html" class="btn btn-primary">Try Vaultify</a></div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-bottom" style="border-top:none; padding-top:0;">
+    <span>© 2026 Vaultify. Built as a personal engineering project.</span>
+    <span><a href="index.html" style="color:#9aa1b8;">Back to home</a></span>
+  </div>
+</footer>
+
+<script src="js/ui.js"></script>
+<script src="js/story.js"></script>
+</body>
+</html>

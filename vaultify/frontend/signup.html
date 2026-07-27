@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign up — Vaultify</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+<div class="auth-wrap">
+
+  <aside class="auth-side">
+    <div class="orb orb1"></div><div class="orb orb2"></div>
+    <a href="index.html" class="brand"><span class="brand-mark"></span>Vaultify</a>
+
+    <div class="auth-side-copy">
+      <h2>Your vault starts empty — on purpose.</h2>
+      <p>No demo files, no sample folders. Just five ready-made categories waiting for the things you actually want to save.</p>
+
+      <div class="auth-illustration">
+        <div class="mock-topbar"><span></span><span></span><span></span></div>
+        <div class="il-row">
+          <div class="il-card"></div><div class="il-card"></div><div class="il-card"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-side-foot">Email verification keeps your account — and everyone else's — honest.</div>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-box">
+
+      <!-- STEP 1: registration -->
+      <div id="stepForm">
+        <h1>Create your vault</h1>
+        <p>Takes less than a minute. No card required.</p>
+
+        <form id="signupForm" novalidate>
+          <div class="field" id="fName">
+            <label for="fullName">Full name</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Jordan Lee" required>
+            <span class="error-text">Enter your full name.</span>
+          </div>
+
+          <div class="field" id="fSignupEmail">
+            <label for="signupEmail">Email address</label>
+            <input type="email" id="signupEmail" name="email" placeholder="you@example.com" required>
+            <span class="error-text">Enter a valid email address.</span>
+          </div>
+
+          <div class="field" id="fSignupPassword">
+            <label for="signupPassword">Password</label>
+            <div class="input-wrap">
+              <input type="password" id="signupPassword" name="password" placeholder="Create a password" required>
+              <button type="button" class="pw-toggle" id="pwToggle1">Show</button>
+            </div>
+            <div class="pw-meter"><span></span><span></span><span></span><span></span></div>
+            <div class="pw-meter-label" id="pwLabel">Use 8+ characters with a number and symbol</div>
+          </div>
+
+          <div class="field" id="fConfirmPassword">
+            <label for="confirmPassword">Confirm password</label>
+            <div class="input-wrap">
+              <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Repeat your password" required>
+              <button type="button" class="pw-toggle" id="pwToggle2">Show</button>
+            </div>
+            <span class="error-text">Passwords don't match.</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="signupBtn">Create account</button>
+        </form>
+
+        <p class="auth-foot-link">Already have an account? <a href="login.html">Log in</a></p>
+      </div>
+
+      <!-- STEP 2: OTP -->
+      <div id="stepOtp" style="display:none;">
+        <h1>Verify your email</h1>
+        <p>We sent a 6-digit code to <strong id="otpEmailTarget">your email</strong>.</p>
+
+        <div class="otp-inputs" id="otpInputs">
+          <input maxlength="1" inputmode="numeric" autocomplete="one-time-code">
+          <input maxlength="1" inputmode="numeric">
+          <input maxlength="1" inputmode="numeric">
+          <input maxlength="1" inputmode="numeric">
+          <input maxlength="1" inputmode="numeric">
+          <input maxlength="1" inputmode="numeric">
+        </div>
+        <div class="otp-timer">
+          Code expires in <span id="otpCountdown">05:00</span> ·
+          <button id="resendBtn" disabled>Resend code</button>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-block" id="verifyBtn">Verify &amp; continue</button>
+      </div>
+
+      <!-- STEP 3: success -->
+      <div id="stepSuccess" style="display:none;" class="success-screen">
+        <div class="success-check">✓</div>
+        <h1>You're verified!</h1>
+        <p>Your vault has been created. Redirecting you to log in…</p>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<script src="js/ui.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

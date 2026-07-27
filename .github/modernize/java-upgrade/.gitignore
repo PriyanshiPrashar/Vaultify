@@ -1,0 +1,56 @@
+# Ignore everything by default? (Remove this if you don't need it)
+# **/*
+
+# ======================
+# Maven
+# ======================
+target/
+*.class
+*.jar
+*.war
+
+# ======================
+# IDE
+# ======================
+.idea/
+.vscode/
+*.iml
+.project
+.classpath
+.settings/
+
+# ======================
+# Logs
+# ======================
+*.log
+logs/
+
+.env
+
+# ======================
+# OS Files
+# ======================
+.DS_Store
+Thumbs.db
+
+# ======================
+# Environment Files
+# ======================
+.env
+.env.*
+
+# ======================
+# Local Storage (Vaultify)
+# ======================
+uploads/
+storage/
+vault-storage/
+temp/
+tmp/
+
+# ======================
+# Application Config
+# ======================
+application-local.properties
+application-dev.properties
+application-prod.properties

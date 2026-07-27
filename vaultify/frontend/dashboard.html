@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Vaultify</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- ===================== SIDEBAR ===================== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-mark"></span>
+                <span class="sidebar-brand-text">Vaultify</span>
+                <button class="sidebar-collapse" id="sidebarCollapse" aria-label="Collapse sidebar">«</button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-view="dashboard"><span class="nav-ico">▦</span><span class="nav-text">Dashboard</span></a>
+                <a href="#documents" class="nav-item" data-view="documents"><span class="nav-ico">▤</span><span class="nav-text">My Documents</span></a>
+                <a href="#upload" class="nav-item" data-view="upload"><span class="nav-ico">⇪</span><span class="nav-text">Upload</span></a>
+                <a href="#categories" class="nav-item" data-view="categories"><span class="nav-ico">◧</span><span class="nav-text">Categories</span></a>
+                <a href="#selfchat" class="nav-item" data-view="selfchat"><span class="nav-ico">★</span><span class="nav-text">Self Chat</span><span class="nav-dot" id="chatDot" hidden></span></a>
+                <a href="#search" class="nav-item" data-view="search"><span class="nav-ico">⌕</span><span class="nav-text">Search</span></a>
+                <a href="#activity" class="nav-item" data-view="activity"><span class="nav-ico">◎</span><span class="nav-text">Activity</span></a>
+
+                <div class="nav-section-label">Account</div>
+                <a href="#profile" class="nav-item" data-view="profile"><span class="nav-ico">◑</span><span class="nav-text">Profile</span></a>
+                <a href="#settings" class="nav-item" data-view="settings"><span class="nav-ico">⚙</span><span class="nav-text">Settings</span></a>
+                <a href="#admin" class="nav-item" data-view="admin" id="adminNavItem" hidden><span class="nav-ico">⛨</span><span class="nav-text">Admin Panel</span></a>
+            </nav>
+
+            <div class="sidebar-storage">
+                <div class="storage-head"><span>Storage</span><span id="storageText">0 MB of 2 GB</span></div>
+                <div class="storage-bar">
+                    <div class="storage-fill" id="storageFill" style="width:2%"></div>
+                </div>
+            </div>
+
+            <button class="logout-btn" id="logoutBtn"><span class="nav-ico">⏻</span><span class="nav-text">Log out</span></button>
+        </aside>
+
+        <div class="app-main">
+            <!-- ===================== TOPBAR ===================== -->
+            <header class="topbar">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+                <div class="topbar-search">
+                    <span class="ts-ico">⌕</span>
+                    <input type="text" id="globalSearch" placeholder="Search files, categories, chat…">
+                </div>
+                <div class="topbar-actions">
+                    <button class="icon-btn" id="quickUploadBtn" title="Quick upload">⇪</button>
+                    <div class="notif-wrap">
+                        <button class="icon-btn" id="notifBtn" title="Notifications">🔔<span class="notif-badge" id="notifBadge" hidden>0</span></button>
+                        <div class="notif-panel" id="notifPanel" hidden>
+                            <div class="notif-panel-head">Notifications</div>
+                            <div class="notif-list" id="notifList"></div>
+                        </div>
+                    </div>
+                    <div class="user-menu-wrap">
+                        <button class="user-chip" id="userChip">
+            <span class="user-avatar" id="userAvatar">V</span>
+            <span class="user-chip-name" id="userChipName">Account</span>
+          </button>
+                        <div class="user-menu" id="userMenu" hidden>
+                            <a href="#profile" data-view="profile">Profile</a>
+                            <a href="#settings" data-view="settings">Settings</a>
+                            <button id="userMenuLogout">Log out</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="view-area" id="viewArea">
+
+                <!-- ===================== DASHBOARD VIEW ===================== -->
+                <section class="view" id="view-dashboard">
+                    <div class="view-head">
+                        <div>
+                            <h1 id="welcomeHeading">Welcome back</h1>
+                            <p class="view-sub">Here's what's happening in your vault.</p>
+                        </div>
+                        <button class="btn btn-primary" data-view-link="upload">⇪ Quick upload</button>
+                    </div>
+
+                    <div class="stat-cards">
+                        <div class="card mini-stat"><span class="mini-ico" style="background:var(--primary-soft);color:var(--primary-dark)">▤</span>
+                            <div>
+                                <div class="mini-num" id="statFiles">0</div>
+                                <div class="mini-label">Files stored</div>
+                            </div>
+                        </div>
+                        <div class="card mini-stat"><span class="mini-ico" style="background:var(--success-soft);color:var(--success)">◧</span>
+                            <div>
+                                <div class="mini-num" id="statCategories">5</div>
+                                <div class="mini-label">Categories</div>
+                            </div>
+                        </div>
+                        <div class="card mini-stat"><span class="mini-ico" style="background:var(--warning-soft);color:var(--warning)">★</span>
+                            <div>
+                                <div class="mini-num" id="statMessages">0</div>
+                                <div class="mini-label">Chat messages</div>
+                            </div>
+                        </div>
+                        <div class="card mini-stat"><span class="mini-ico" style="background:var(--danger-soft);color:var(--danger)">◎</span>
+                            <div>
+                                <div class="mini-num" id="statActivity">0</div>
+                                <div class="mini-label">Actions this week</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dash-grid">
+                        <div class="card dash-panel">
+                            <div class="panel-head">
+                                <h3>Recent uploads</h3><a href="#documents" data-view-link="documents">View all</a></div>
+                            <div id="recentFiles" class="recent-list"></div>
+                        </div>
+                        <div class="card dash-panel">
+                            <div class="panel-head">
+                                <h3>Category overview</h3><a href="#categories" data-view-link="categories">Manage</a></div>
+                            <div id="categoryOverview" class="cat-overview-list"></div>
+                        </div>
+                    </div>
+
+                    <div class="card dash-panel">
+                        <div class="panel-head">
+                            <h3>Recent activity</h3><a href="#activity" data-view-link="activity">View all</a></div>
+                        <div id="dashActivity" class="activity-list"></div>
+                    </div>
+                </section>
+
+                <!-- ===================== DOCUMENTS VIEW ===================== -->
+                <section class="view" id="view-documents" hidden>
+                    <div class="view-head">
+                        <div>
+                            <h1>My Documents</h1>
+                            <p class="view-sub">Every file you've stored, in one place.</p>
+                        </div>
+                        <button class="btn btn-primary" data-view-link="upload">⇪ Upload files</button>
+                    </div>
+
+                    <div class="toolbar card">
+                        <div class="toolbar-search"><span class="ts-ico">⌕</span><input type="text" id="fileSearch" placeholder="Search your files…"></div>
+                        <select id="filterCategory"><option value="">All categories</option></select>
+                        <select id="filterType">
+            <option value="">All types</option>
+            <option value="doc">Documents</option>
+            <option value="image">Images</option>
+            <option value="code">Code</option>
+            <option value="archive">Archives</option>
+            <option value="media">Media</option>
+          </select>
+                        <select id="sortFiles">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="name">Name (A–Z)</option>
+            <option value="size">Largest first</option>
+          </select>
+                        <div class="view-toggle">
+                            <button class="vt-btn active" id="gridViewBtn" title="Grid view">▦</button>
+                            <button class="vt-btn" id="listViewBtn" title="List view">☰</button>
+                        </div>
+                    </div>
+
+                    <div id="filesContainer" class="files-grid"></div>
+                    <div class="pagination" id="filesPagination"></div>
+                </section>
+
+                <!-- ===================== UPLOAD VIEW ===================== -->
+                <section class="view" id="view-upload" hidden>
+                    <div class="view-head">
+                        <div>
+                            <h1>Upload files</h1>
+                            <p class="view-sub">Drag files in, or select them manually. Everything is scoped to your account.</p>
+                        </div>
+                    </div>
+
+                    <div class="card dropzone" id="dropzone">
+                        <div class="dz-ico">⇪</div>
+                        <h3>Drag &amp; drop files here</h3>
+                        <p>or</p>
+                        <button class="btn btn-primary" id="browseBtn">Browse files</button>
+                        <input type="file" id="fileInput" multiple hidden>
+                        <p class="dz-hint">Supports documents, images, code, archives and media files</p>
+                    </div>
+
+                    <div id="uploadQueue" class="upload-queue"></div>
+                </section>
+
+                <!-- ===================== CATEGORIES VIEW ===================== -->
+                <section class="view" id="view-categories" hidden>
+                    <div class="view-head">
+                        <div>
+                            <h1>Categories</h1>
+                            <p class="view-sub">Organize your vault the way it makes sense to you.</p>
+                        </div>
+                        <button class="btn btn-primary" id="newCategoryBtn">+ New category</button>
+                    </div>
+                    <div id="categoriesGrid" class="categories-grid"></div>
+                </section>
+
+                <!-- ===================== SELF CHAT VIEW ===================== -->
+                <section class="view" id="view-selfchat" hidden>
+                    <div class="chat-shell card">
+                        <div class="chat-header">
+                            <div class="chat-header-who"><span class="user-avatar">★</span>
+                                <div><strong>Message Yourself</strong><span class="chat-header-sub">Notes, links, files — only visible to you</span></div>
+                            </div>
+                            <div class="chat-header-actions">
+                                <button class="icon-btn" id="chatSearchBtn" title="Search messages">⌕</button>
+                                <button class="icon-btn" id="chatPinnedBtn" title="Pinned messages">📌</button>
+                            </div>
+                        </div>
+                        <div class="chat-search-bar" id="chatSearchBar" hidden><input type="text" id="chatSearchInput" placeholder="Search in this chat…"></div>
+                        <div class="chat-body" id="chatBody"></div>
+                        <form class="chat-composer" id="chatComposer">
+                            <button type="button" class="icon-btn" id="chatAttachBtn" title="Attach file">📎</button>
+                            <button type="button" class="icon-btn" id="chatEmojiBtn" title="Emoji">🙂</button>
+                            <textarea id="chatInput" rows="1" placeholder="Type a note to yourself… (Enter to send, Shift+Enter for new line)"></textarea>
+                            <button type="submit" class="btn btn-primary btn-sm" id="chatSendBtn">Send</button>
+                            <input type="file" id="chatFileInput" hidden>
+                        </form>
+                        <div class="emoji-picker" id="emojiPicker" hidden></div>
+                    </div>
+                </section>
+
+                <!-- ===================== SEARCH VIEW ===================== -->
+                <section class="view" id="view-search" hidden>
+                    <div class="view-head">
+                        <div>
+                            <h1>Search Vaultify</h1>
+                            <p class="view-sub">One search across files, categories and self-chat messages.</p>
+                        </div>
+                    </div>
+                    <div class="toolbar card">
+                        <div class="toolbar-search" style="flex:1"><span class="ts-ico">⌕</span><input type="text" id="globalSearchPage" placeholder="Search everything…"></div>
+                    </div>
+                    <div id="searchResults" class="search-results"></div>
+                </section>
+
+                <!-- ===================== ACTIVITY VIEW ===================== -->
+                <section class="view" id="view-activity" hidden>
+                    <div class="view-head">
+                        <div>
+                            <h1>Activity Log</h1>
+                            <p class="view-sub">A record of everything that's happened in your vault.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div id="fullActivity" class="activity-list"></div>
+                    </div>
+                </section>
+
+                <!-- ===================== PROFILE VIEW ===================== -->
+                <section class="view" id="view-profile" hidden>
+                    <div class="view-head">
+                        <div>
+                            <h1>Profile</h1>
+                            <p class="view-sub">Your account details and vault stats.</p>
+                        </div>
+                    </div>
+                    <div class="profile-grid">
+                        <div class="card profile-card">
+                            <div class="profile-avatar-lg" id="profileAvatarLg">V</div>
+                            <h3 id="profileName">—</h3>
+                            <p id="profileEmail" style="margin-bottom:14px;">—</p>
+                            <span class="badge badge-success">Active account</span>
+                            <div class="profile-meta">
+                                <div><span>Joined</span><strong id="profileJoined">—</strong></div>
+                                <div><span>Storage used</span><strong id="profileStorage">0 MB</strong></div>
+                                <div><span>Files</span><strong id="profileFileCount">0</strong></div>
+                            </div>
+                        </div>
+                        <div class="card profile-form-card">
+                            <h3>Edit profile</h3>
+                            <div class="field"><label>Full name</label><input type="text" id="editFullName"></div>
+                            <div class="field"><label>Email address</label><input type="email" id="editEmail" disabled></div>
+                            <button class="btn btn-primary" id="saveProfileBtn">Save changes</button>
+
+                            <hr class="divider-line">
+                            <h3>Change password</h3>
+                            <div class="field"><label>Current password</label><input type="password" id="curPassword"></div>
+                            <div class="field"><label>New password</label><input type="password" id="newPassword"></div>
+                            <button class="btn btn-outline" id="changePasswordBtn">Update password</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===================== SETTINGS VIEW ===================== -->
+                <section class="view" id="view-settings" hidden>
+                    <div class="view-head">
+                        <div>
+                            <h1>Settings</h1>
+                            <p class="view-sub">Manage notifications, security and your account.</p>
+                        </div>
+                    </div>
+
+                    <div class="card settings-panel">
+                        <h3>Notifications</h3>
+                        <div class="settings-row">
+                            <div><strong>Upload confirmations</strong><span>Notify me when a file finishes uploading</span></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+                        <div class="settings-row">
+                            <div><strong>Security alerts</strong><span>Notify me about logins and password changes</span></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+                        <div class="settings-row">
+                            <div><strong>Self-chat reminders</strong><span>Notify me about pinned reminders</span></div><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+                    </div>
+
+                    <div class="card settings-panel">
+                        <h3>Security</h3>
+                        <div class="settings-row">
+                            <div><strong>Active sessions</strong><span>This device · current session</span></div><span class="badge badge-success">Active</span></div>
+                        <button class="btn btn-ghost">Log out from all other devices</button>
+                    </div>
+
+                    <div class="card settings-panel danger-zone">
+                        <h3>Danger zone</h3>
+                        <div class="settings-row">
+                            <div><strong>Delete account</strong><span>Permanently deletes your vault and all data</span></div><button class="btn btn-danger" id="deleteAccountBtn">Delete account</button></div>
+                    </div>
+                </section>
+
+                <!-- ===================== ADMIN VIEW ===================== -->
+                <section class="view" id="view-admin" hidden>
+                    <div class="view-head">
+                        <div>
+                            <h1>Admin Panel</h1>
+                            <p class="view-sub">Platform-wide overview. Metadata only — user file contents are never visible here.</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-cards">
+                        <div class="card mini-stat"><span class="mini-ico" style="background:var(--primary-soft);color:var(--primary-dark)">◑</span>
+                            <div>
+                                <div class="mini-num" id="adminUsers">0</div>
+                                <div class="mini-label">Total users</div>
+                            </div>
+                        </div>
+                        <div class="card mini-stat"><span class="mini-ico" style="background:var(--success-soft);color:var(--success)">▤</span>
+                            <div>
+                                <div class="mini-num" id="adminFiles">0</div>
+                                <div class="mini-label">Total files</div>
+                            </div>
+                        </div>
+                        <div class="card mini-stat"><span class="mini-ico" style="background:var(--warning-soft);color:var(--warning)">◧</span>
+                            <div>
+                                <div class="mini-num" id="adminCategories">0</div>
+                                <div class="mini-label">Categories</div>
+                            </div>
+                        </div>
+                        <div class="card mini-stat"><span class="mini-ico" style="background:var(--danger-soft);color:var(--danger)">◎</span>
+                            <div>
+                                <div class="mini-num" id="adminStorage">0 MB</div>
+                                <div class="mini-label">Storage used</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card dash-panel">
+                        <div class="panel-head">
+                            <h3>Users</h3><input type="text" id="adminUserSearch" placeholder="Search users…" class="mini-search"></div>
+                        <table class="admin-table" id="adminUserTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Files</th>
+                                    <th>Storage</th>
+                                    <th>Status</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+
+                    <div class="card dash-panel">
+                        <div class="panel-head">
+                            <h3>Platform activity</h3>
+                        </div>
+                        <div id="adminActivity" class="activity-list"></div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ===== modals ===== -->
+    <div class="modal-overlay" id="categoryModal" hidden>
+        <div class="modal card">
+            <div class="modal-head">
+                <h3 id="categoryModalTitle">New category</h3><button class="icon-btn" id="closeCategoryModal">✕</button></div>
+            <div class="field"><label>Name</label><input type="text" id="categoryName" placeholder="e.g. Certificates"></div>
+            <div class="field"><label>Icon</label>
+                <div class="icon-picker" id="iconPicker"></div>
+            </div>
+            <div class="field"><label>Color</label>
+                <div class="color-picker" id="colorPicker"></div>
+            </div>
+            <button class="btn btn-primary btn-block" id="saveCategoryBtn">Save category</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="filePreviewModal" hidden>
+        <div class="modal card modal-lg">
+            <div class="modal-head">
+                <h3 id="previewFileName">File</h3><button class="icon-btn" id="closePreviewModal">✕</button></div>
+            <div id="previewBody" class="preview-body"></div>
+            <div class="modal-actions">
+                <button class="btn btn-ghost" id="previewStarBtn">☆ Star</button>
+                <button class="btn btn-ghost" id="previewRenameBtn">Rename</button>
+                <button class="btn btn-ghost" id="previewMoveBtn">Move to…</button>
+                <button class="btn btn-danger" id="previewDeleteBtn" type="button">
+    Delete
+</button>
+                <button class="btn btn-primary" id="previewDownloadBtn">Download</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="confirmModal" hidden>
+        <div class="modal card modal-sm">
+            <h3 id="confirmTitle">Are you sure?</h3>
+            <p id="confirmBody" style="margin-bottom:20px;"></p>
+            <div class="modal-actions">
+                <button class="btn btn-ghost" id="confirmCancel">Cancel</button>
+                <button class="btn btn-danger" id="confirmOk">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="context-menu" id="msgContextMenu" hidden></div>
+
+    <div class="toast-stack" id="toastStack"></div>
+
+    <script src="js/ui.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
