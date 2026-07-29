@@ -1535,6 +1535,11 @@
     max-height: 86vh;
     overflow-y: auto;
 }
+.modal-actions{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+}
 
 .modal-lg {
     width: 560px;
@@ -1664,4 +1669,9 @@
     .topbar-search {
         display: none;
     }
+}
+#previewDeleteBtn{
+    position: relative;
+    z-index: 9999999;
+    pointer-events: auto;
 }
